@@ -71,4 +71,4 @@ npm.cmd run build
    - `VITE_SUPABASE_URL` = `https://YOUR_PROJECT_REF.supabase.co`
    - `VITE_SUPABASE_PUBLISHABLE_KEY` = your Supabase Publishable (`sb_publishable_...`) or `anon` key
    - `NODE_VERSION` = `22`
-5. Deploy! [wrangler.jsonc](wrangler.jsonc) (`"not_found_handling": "single-page-application"`) handles SPA routing across all pages including `/admin`.
+5. Deploy! Cloudflare Pages automatically serves `index.html` for all SPA routes including `/skills/*` and `/admin` (as long as there is no root `404.html`).
