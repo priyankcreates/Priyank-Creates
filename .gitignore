@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+tsconfig.tsbuildinfo
+
+# Environment variables & secrets (NEVER commit to GitHub)
+.env
+.env.*
+!.env.example
+
+# Raw media & large zip archives (keep GitHub repo clean & under Cloudflare limits)
+assets/
+*.zip
+priyank-creates-deploy.zip
+
+# Cloudflare / Wrangler local state
+.wrangler/
+
+# Editor / OS clutter
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
