@@ -3,7 +3,7 @@
 Official marketplace website for **Priyank Creates** (`@priyankcreates.io`) featuring three AI-powered video creation skills:
 1. Mythology Reel Skill (`/skills/mythology-reel-creation`)
 2. Blender Story Shorts Skill (`/skills/blender-story-shorts`)
-3. Faceless Shorts Skill (`/skills/faceless-shorts`)
+3. Stickman Animated Video Skill (`/skills/faceless-shorts`)
 
 Architecture:
 - **Source Code**: GitHub

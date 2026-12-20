@@ -15,7 +15,7 @@ export const FAQS: FAQItem[] = [
     id: 'faq-2',
     question: 'How many skills are available?',
     answer:
-      'Currently, three digital skills are available: Mythology Reel Skill, Blender Story Shorts Skill, and Faceless Shorts Skill.',
+      'Currently, three digital skills are available: Mythology Reel Skill, Blender Story Shorts Skill, and Stickman Animated Video Skill.',
   },
   {
     id: 'faq-3',

@@ -7,7 +7,7 @@
  * Currently configured with the exact three official products:
  * 1. Mythology Reel Creation
  * 2. Blender Story Shorts
- * 3. Faceless Shorts
+ * 3. Stickman Animated Video Skill
  */
 
 export type ProductAvailability = 'available' | 'coming_soon' | 'unavailable';
@@ -290,18 +290,18 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'faceless-shorts',
-    name: 'Faceless Shorts Skill',
-    cardTitle: 'Faceless Shorts Skill',
+    name: 'Stickman Animated Video Skill',
+    cardTitle: 'Stickman Animated Video Skill',
     slug: 'faceless-shorts',
     price: 99,
     originalPrice: 499,
     discountLabel: '80% OFF',
     offerBadge: 'Special Launch Offer',
     priceLabel: '₹99 Special Launch Price (Reg. ₹499)',
-    category: 'AI Faceless Video Skill',
-    highlight: 'AI Skill: Give a Topic, Create a Complete Faceless Short',
+    category: 'AI Stickman Video Skill',
+    highlight: 'AI Skill: Give a Topic, Create a Stickman Animated Video',
     shortDescription:
-      'Get this AI skill to create engaging narrated and animated faceless YouTube Shorts and Instagram Reels without showing your face.',
+      'Get this AI skill to create engaging narrated and animated Stickman YouTube Shorts and Instagram Reels without showing your face.',
     description:
       'Turn any story idea or voiceover into a complete faceless storytelling video. Antigravity writes the script, generates scene-by-scene visuals, creates engaging storytelling sequences, adds AI voiceovers, background music, smooth transitions, and attention-grabbing captions, then renders a crisp 9:16 video. Seamlessly accessible on both PC and mobile, giving you the flexibility to create content anytime, anywhere.\n\nNo paid Claude plan, no API keys, no AI video generators.',
     howItWorks: [
@@ -320,12 +320,12 @@ export const PRODUCTS: Product[] = [
       'Complete Short assembly assistance',
     ],
     benefits: [
-      'Create engaging narrated and animated Shorts and Reels without ever showing your face on camera.',
+      'Create engaging narrated and animated Stickman Shorts and Reels without ever showing your face on camera.',
       'Switch across five distinct visual storytelling styles for survival, explainer, or educational niches.',
       'Approximately 3–4 videos daily as a target, depending on AI tool usage limits, rendering time, and system performance.',
     ],
     whatYouGet: [
-      'Faceless Shorts Creation Skill',
+      'Stickman Animated Video Skill',
       'AI-powered video creation workflow',
       'Automatic script generation workflow',
       'Voiceover generation workflow',
@@ -351,8 +351,8 @@ export const PRODUCTS: Product[] = [
     demoVideos: [
       {
         id: 'faceless-emu-war',
-        title: 'The Great Emu War (1932) – Faceless Shorts Skill Sample',
-        caption: 'Sample narrated short you can create using the Faceless Shorts Skill (9:16 vertical format).',
+        title: 'The Great Emu War (1932) – Stickman Animated Video Skill Sample',
+        caption: 'Sample narrated short you can create using the Stickman Animated Video Skill (9:16 vertical format).',
         src: '/videos/faceless/d195ebb7-f242-42b8-96fa-187000aba287.mp4',
         poster: '/posters/faceless-emu-war.jpg',
         aspectRatio: '9:16',
@@ -360,8 +360,8 @@ export const PRODUCTS: Product[] = [
       },
       {
         id: 'faceless-project-pigeon',
-        title: 'Project Pigeon – Faceless Shorts Skill Sample',
-        caption: 'Sample animated storytelling short you can create using the Faceless Shorts Skill (video + audio).',
+        title: 'Project Pigeon – Stickman Animated Video Skill Sample',
+        caption: 'Sample animated storytelling short you can create using the Stickman Animated Video Skill (video + audio).',
         src: '/videos/faceless/Project-Pigeon.mp4',
         poster: '/posters/project-pigeon.jpg',
         aspectRatio: '9:16',
@@ -369,9 +369,9 @@ export const PRODUCTS: Product[] = [
       },
     ],
     purchaseMessage:
-      'Hi Priyank! I am interested in purchasing the Faceless Shorts Skill for ₹99. Please share the payment instructions.',
-    ctaLabel: 'Get Faceless Shorts Skill – ₹99',
-    secondaryCtaLabel: 'Watch Faceless Demo',
+      'Hi Priyank! I am interested in purchasing the Stickman Animated Video Skill for ₹99. Please share the payment instructions.',
+    ctaLabel: 'Get Stickman Animated Video Skill – ₹99',
+    secondaryCtaLabel: 'Watch Stickman Demo',
     accentColor: {
       id: 'cyan',
       badgeClass: 'border-cyan-400/30 bg-cyan-500/10 text-cyan-300',

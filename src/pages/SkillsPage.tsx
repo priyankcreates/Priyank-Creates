@@ -10,7 +10,7 @@ export function SkillsPage() {
   usePageMeta({
     title: 'Explore Digital Skills | Priyank Creates (₹99 Each)',
     description:
-      'Browse all three AI-powered video creation skills at Priyank Creates: Mythology Reel Skill, Blender Story Shorts Skill, and Faceless Shorts Skill.',
+      'Browse all three AI-powered video creation skills at Priyank Creates: Mythology Reel Skill, Blender Story Shorts Skill, and Stickman Animated Video Skill.',
   });
 
   return (

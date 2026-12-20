@@ -141,7 +141,7 @@ export function TermsPage() {
         {
           heading: '1. Digital Products & Pricing',
           paragraphs: [
-            'Priyank Creates offers three digital skills: Mythology Reel Skill, Blender Story Shorts Skill, and Faceless Shorts Skill. Each digital skill is priced at ₹99 as a one-time purchase with no recurring subscription fees.',
+            'Priyank Creates offers three digital skills: Mythology Reel Skill, Blender Story Shorts Skill, and Stickman Animated Video Skill. Each digital skill is priced at ₹99 as a one-time purchase with no recurring subscription fees.',
           ],
         },
         {
@@ -189,7 +189,7 @@ export function RefundPolicyPage() {
         {
           heading: '1. Nature of Digital Products',
           paragraphs: [
-            'All products offered by Priyank Creates (Mythology Reel Skill, Blender Story Shorts Skill, and Faceless Shorts Skill) are non-tangible, deliverable digital skills priced at ₹99 one-time.',
+            'All products offered by Priyank Creates (Mythology Reel Skill, Blender Story Shorts Skill, and Stickman Animated Video Skill) are non-tangible, deliverable digital skills priced at ₹99 one-time.',
           ],
         },
         {

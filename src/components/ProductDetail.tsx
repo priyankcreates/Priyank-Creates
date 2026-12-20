@@ -50,13 +50,14 @@ export function ProductDetail({ product }: ProductDetailProps) {
     'blender-story-shorts':
       'Easily tweak 3D story themes, animated hooks, and character scene details for any 3D storytelling niche.',
     'faceless-shorts':
-      'Easily tweak faceless story themes, suspense or explainer hooks, and scene details for any faceless Shorts niche.',
+      'Easily tweak stickman story themes, suspense or explainer hooks, and animated scene details for any storytelling niche.',
   };
 
   const topicPromptBySlug: Record<string, string> = {
     'mythology-reel-creation': 'Provide your mythology topic or paste your ready-made script.',
     'blender-story-shorts': 'Provide your 3D animated story idea or paste your ready-made script.',
-    'faceless-shorts': 'Provide your faceless video topic or paste your ready-made script.',
+    'faceless-shorts':
+      'Provide your stickman animated video topic or paste your ready-made script.',
   };
 
   const keyFeatures = [
