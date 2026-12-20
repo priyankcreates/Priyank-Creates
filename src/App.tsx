@@ -1,5 +1,6 @@
 import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { AnalyticsTracker } from './components/AnalyticsTracker';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -23,6 +24,7 @@ export function App() {
     <BrowserRouter>
       <SkillsProvider>
         <PurchaseModalProvider>
+          <AnalyticsTracker />
           <ScrollToTop />
           <div className="flex min-h-screen flex-col bg-[#07090D] text-[#F8FAFC]">
             <Navbar />

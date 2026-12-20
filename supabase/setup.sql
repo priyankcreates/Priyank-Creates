@@ -372,3 +372,69 @@ create policy "Admin can delete media"
     bucket_id = 'media'
     and (select private.is_admin())
   );
+
+-- 8. Website Visitor Analytics (Page Views + Admin Summary)
+create table if not exists public.page_views (
+  id bigint generated always as identity primary key,
+  visitor_id text not null,
+  path text not null,
+  referrer text,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_page_views_created_at on public.page_views (created_at desc);
+create index if not exists idx_page_views_path on public.page_views (path);
+
+alter table public.page_views enable row level security;
+
+grant insert on public.page_views to anon, authenticated;
+grant select on public.page_views to authenticated;
+
+drop policy if exists "Anyone can record page view" on public.page_views;
+create policy "Anyone can record page view"
+  on public.page_views
+  for insert
+  to anon, authenticated
+  with check (
+    length(path) between 1 and 200
+    and length(visitor_id) between 1 and 80
+  );
+
+drop policy if exists "Admin can read page views" on public.page_views;
+create policy "Admin can read page views"
+  on public.page_views
+  for select
+  to authenticated
+  using ((select private.is_admin()));
+
+create or replace function public.get_analytics_summary()
+returns jsonb
+language sql
+stable
+security invoker
+set search_path = ''
+as $$
+  select jsonb_build_object(
+    'total_views', count(*),
+    'unique_visitors', count(distinct visitor_id),
+    'today_views', count(*) filter (
+      where created_at >= date_trunc('day', now() at time zone 'Asia/Kolkata') at time zone 'Asia/Kolkata'
+    ),
+    'today_unique', count(distinct visitor_id) filter (
+      where created_at >= date_trunc('day', now() at time zone 'Asia/Kolkata') at time zone 'Asia/Kolkata'
+    ),
+    'top_pages', coalesce((
+      select jsonb_agg(t) from (
+        select path, count(*) as views, count(distinct visitor_id) as visitors
+        from public.page_views
+        group by path
+        order by views desc
+        limit 10
+      ) t
+    ), '[]'::jsonb)
+  )
+  from public.page_views;
+$$;
+
+revoke execute on function public.get_analytics_summary() from public, anon;
+grant execute on function public.get_analytics_summary() to authenticated;

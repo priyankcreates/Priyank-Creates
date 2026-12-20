@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
+import { AdminAnalyticsPanel } from '../components/admin/AdminAnalyticsPanel';
 import { AdminMediaManager } from '../components/admin/AdminMediaManager';
 import { AdminSkillEditor } from '../components/admin/AdminSkillEditor';
 import { useSkills } from '../context/SkillsContext';
@@ -343,6 +344,9 @@ export function AdminPage() {
       ) : (
         /* Case 4: Verified Admin Dashboard */
         <div className="space-y-6">
+          {/* Live Visitors & Traffic Analytics */}
+          <AdminAnalyticsPanel />
+
           {/* Status Strip */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl border border-slate-800 bg-[#0B1020] p-4">
