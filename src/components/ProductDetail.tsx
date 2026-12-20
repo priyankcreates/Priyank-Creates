@@ -81,7 +81,9 @@ export function ProductDetail({ product }: ProductDetailProps) {
             {product.name}
           </h1>
 
-          <p className="mt-3 text-[15px] leading-[1.6] text-[#94a3b8]">{product.description}</p>
+          <p className="mt-3 whitespace-pre-line text-[15px] leading-[1.6] text-[#94a3b8]">
+            {product.description}
+          </p>
 
           {/* 3-Column Specs Strip */}
           <div className="mt-5 grid grid-cols-3 divide-x divide-blue-500/20 overflow-hidden rounded-[14px] border border-blue-500/25 bg-slate-900/65 backdrop-blur-md">

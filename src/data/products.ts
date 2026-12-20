@@ -115,7 +115,7 @@ export const PRODUCTS: Product[] = [
     shortDescription:
       'Get this AI skill to create engaging, cinematic Hindu mythology Instagram Reels and YouTube Shorts without manually editing everything.',
     description:
-      'Mythology Reel Skill is an AI-powered skill you add to a compatible AI agent so you can create engaging Hindu mythology videos like the samples below. Simply provide a mythology topic or script and follow the guided workflow without manually handling the entire video editing process.',
+      'Turn any Hindu mythology story idea or voiceover into a cinematic mythological video. Antigravity writes the script, creates divine characters, builds detailed mythological environments, generates cinematic 3D scenes with dramatic lighting, smooth transitions, and engaging captions, then renders a crisp 9:16 video. Seamlessly accessible on both PC and mobile, giving you the flexibility to create content anytime, anywhere.\n\nNo paid Claude plan, no API keys, no AI video generators.',
     howItWorks: [
       'Add the skill to a supported AI agent.',
       'Enter your mythology topic or script.',
@@ -202,7 +202,7 @@ export const PRODUCTS: Product[] = [
     shortDescription:
       'Get this AI skill to create cinematic 3D animated story videos—from Claude AI script and local voice to ForgeGUI, 43 animations, and Blender rendering.',
     description:
-      'Blender Story Shorts Skill is a complete AI-powered 3D animation skill that lets you create animated story videos from start to finish—covering story writing, local voice generation, ForgeGUI 3D characters, 43 included character animations, Blender rendering, and final editing.',
+      'Turn any story idea or voiceover into a stunning Blender-style 3D animated video. Antigravity writes the script, creates custom 3D characters, builds detailed environments, generates animated scenes with cinematic camera movements, realistic lighting, smooth transitions, and captions, then renders a crisp 9:16 video. Seamlessly accessible on both PC and mobile, giving you the flexibility to create content anytime, anywhere.\n\nNo paid Claude plan, no API keys, no AI video generators.',
     howItWorks: [
       'Claude AI automatically generates the story and script.',
       'Voice generation takes place locally on the computer.',
@@ -303,7 +303,7 @@ export const PRODUCTS: Product[] = [
     shortDescription:
       'Get this AI skill to create engaging narrated and animated faceless YouTube Shorts and Instagram Reels without showing your face.',
     description:
-      'Faceless Shorts Skill is an AI-powered video creation skill that helps you create narrated and animated faceless videos like the sample below—without showing your face. Give a topic, and the workflow guides script writing, voiceover, animation, and final Short creation across 5 styles.',
+      'Turn any story idea or voiceover into a complete faceless storytelling video. Antigravity writes the script, generates scene-by-scene visuals, creates engaging storytelling sequences, adds AI voiceovers, background music, smooth transitions, and attention-grabbing captions, then renders a crisp 9:16 video. Seamlessly accessible on both PC and mobile, giving you the flexibility to create content anytime, anywhere.\n\nNo paid Claude plan, no API keys, no AI video generators.',
     howItWorks: [
       'Enter a video topic.',
       'AI generates an engaging script.',
