@@ -7,6 +7,7 @@ interface PurchaseButtonProps {
   label?: string;
   variant?: 'accent' | 'primary';
   className?: string;
+  hideIcon?: boolean;
 }
 
 export function PurchaseButton({
@@ -14,6 +15,7 @@ export function PurchaseButton({
   label,
   variant = 'accent',
   className = '',
+  hideIcon = false,
 }: PurchaseButtonProps) {
   const { initiatePurchase } = usePurchaseModal();
   const isDisabled = product.availability === 'unavailable';
@@ -34,7 +36,7 @@ export function PurchaseButton({
       className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#22D3EE] focus:ring-offset-2 focus:ring-offset-[#07090D] disabled:cursor-not-allowed disabled:opacity-50 ${styleClass} ${className}`}
       data-product-slug={product.slug}
     >
-      <Instagram className="h-4 w-4 shrink-0" />
+      {!hideIcon && <Instagram className="h-4 w-4 shrink-0" />}
       <span>{buttonText}</span>
     </button>
   );

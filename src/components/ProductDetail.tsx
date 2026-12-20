@@ -40,7 +40,36 @@ export function ProductDetail({ product }: ProductDetailProps) {
     setActiveIndex((prev) => (prev + 1) % videos.length);
   };
 
-  const savings = Math.max(0, product.originalPrice - product.price);
+  const savingsPercent =
+    product.originalPrice > 0
+      ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+      : 0;
+
+  const pipelineTextBySlug: Record<string, string> = {
+    'mythology-reel-creation':
+      'Generates script, divine 3D scenes, captions & final 9:16 MP4 automatically.',
+    'blender-story-shorts':
+      'Generates script, 3D characters, animations & final 9:16 MP4 automatically.',
+    'faceless-shorts':
+      'Generates script, scene visuals, voiceover & final 9:16 MP4 automatically.',
+  };
+
+  const keyFeatures = [
+    {
+      title: '100% Free Workflow:',
+      description: 'Built for Antigravity — no paid Claude plan needed.',
+    },
+    {
+      title: 'Ready-to-Run Pipeline:',
+      description:
+        pipelineTextBySlug[product.slug] ??
+        'Generates script, scenes, captions & final 9:16 MP4 automatically.',
+    },
+    {
+      title: 'Easy Customization:',
+      description: 'Swap characters, voiceover & story hooks in minutes.',
+    },
+  ];
 
   return (
     <div className="bg-dot-matrix relative min-h-screen overflow-hidden bg-[#050811] pb-24 md:pb-12">
@@ -93,25 +122,25 @@ export function ProductDetail({ product }: ProductDetailProps) {
                 9:16 HD
               </p>
               <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
-                Reels &amp; Shorts ready
+                Reels &amp; Shorts 3D render
               </p>
             </div>
             <div className="px-3 py-3.5 sm:px-5 sm:py-4">
-              <p className="text-[11px] font-medium text-[#94a3b8]">Launch price</p>
-              <p className="mt-0.5 font-display text-sm font-extrabold text-emerald-400 sm:text-base">
-                ₹{product.price} Only
-              </p>
-              <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
-                Reg. <span className="line-through">₹{product.originalPrice}</span> • One-time
-              </p>
-            </div>
-            <div className="px-3 py-3.5 sm:px-5 sm:py-4">
-              <p className="text-[11px] font-medium text-[#94a3b8]">Delivery</p>
+              <p className="text-[11px] font-medium text-[#94a3b8]">AI / API cost</p>
               <p className="mt-0.5 font-display text-sm font-extrabold text-[#f8fafc] sm:text-base">
-                Insta DM
+                ₹0 Free
               </p>
               <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
-                UPI QR &amp; fast access
+                Runs natively inside Antigravity
+              </p>
+            </div>
+            <div className="px-3 py-3.5 sm:px-5 sm:py-4">
+              <p className="text-[11px] font-medium text-[#94a3b8]">On-screen text</p>
+              <p className="mt-0.5 font-display text-sm font-extrabold text-[#f8fafc] sm:text-base">
+                Beat-synced
+              </p>
+              <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
+                Captions, SFX &amp; camera cuts
               </p>
             </div>
           </div>
@@ -322,32 +351,23 @@ export function ProductDetail({ product }: ProductDetailProps) {
           </dl>
         </section>
 
-        {/* 5. Key Features Card (matching Zylo Key Features with green checkmarks) */}
+        {/* 5. Key Features Card (matching clean 3-bullet emerald checkmark layout) */}
         <section className="mb-4 rounded-2xl border border-blue-500/25 bg-slate-900/70 p-5 backdrop-blur-md sm:p-6">
           <h2 className="mb-3.5 text-xs font-bold uppercase tracking-[0.06em] text-[#38bdf8]">
-            Key Features &amp; Benefits
+            KEY FEATURES
           </h2>
 
-          <ul className="space-y-2.5 text-sm leading-relaxed text-[#e2e8f0]">
-            {product.features.map((feature) => (
-              <li key={feature} className="flex items-start gap-2.5">
+          <ul className="space-y-2.5 text-sm leading-relaxed text-[#94a3b8]">
+            {keyFeatures.map((item) => (
+              <li key={item.title} className="flex items-start gap-2.5">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                <span>{feature}</span>
-              </li>
-            ))}
-            {product.benefits.map((benefit) => (
-              <li key={benefit} className="flex items-start gap-2.5 text-slate-300">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#38bdf8]" />
-                <span>{benefit}</span>
+                <span>
+                  <strong className="font-semibold text-[#f8fafc]">{item.title}</strong>{' '}
+                  {item.description}
+                </span>
               </li>
             ))}
           </ul>
-
-          {product.importantNote && (
-            <p className="mt-4 border-t border-blue-500/15 pt-3 text-xs text-[#94a3b8]">
-              Note: {product.importantNote}
-            </p>
-          )}
         </section>
 
         {/* 6. Pricing & Instagram Checkout Card */}
@@ -359,21 +379,24 @@ export function ProductDetail({ product }: ProductDetailProps) {
             <span className="text-lg font-medium text-slate-400 line-through">
               ₹{product.originalPrice}
             </span>
-            <span className="inline-flex items-center rounded-full border border-emerald-500/50 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-400">
-              {product.discountLabel} • Save ₹{savings}
-            </span>
+            {savingsPercent > 0 && (
+              <span className="inline-flex items-center rounded-full border border-emerald-500/50 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-400">
+                Save {savingsPercent}%
+              </span>
+            )}
           </div>
 
           <PurchaseButton
             product={product}
             variant="primary"
-            label={`Buy this skill on Instagram →`}
+            hideIcon
+            label="Buy this skill  →"
             className="h-12 w-full rounded-xl bg-gradient-to-r from-[#2563eb] to-[#38bdf8] text-[15px] font-bold text-white shadow-[0_6px_22px_rgba(37,99,235,0.38)] hover:brightness-110"
           />
 
           <p className="mt-3 text-center text-xs leading-relaxed text-[#94a3b8]">
-            {product.offerBadge} · One-time UPI payment via Instagram DM ({BRAND.instagramUsername}
-            ) · No subscriptions
+            One-time payment · Instant download · Works with Antigravity (free) and other AI coding
+            agents that can run code on your laptop
           </p>
         </section>
 
