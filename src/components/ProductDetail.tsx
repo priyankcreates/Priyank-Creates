@@ -8,7 +8,6 @@ import {
   Film,
   Volume2,
 } from 'lucide-react';
-import { BRAND } from '../data/site';
 import type { Product } from '../data/products';
 import { useSkills } from '../context/SkillsContext';
 import { DemoComingSoon } from './DemoVideo';
@@ -45,29 +44,62 @@ export function ProductDetail({ product }: ProductDetailProps) {
       ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
       : 0;
 
-  const pipelineTextBySlug: Record<string, string> = {
+  const customizeTextBySlug: Record<string, string> = {
     'mythology-reel-creation':
-      'Generates script, divine 3D scenes, captions & final 9:16 MP4 automatically.',
+      'Easily tweak Hindu mythology themes, divine storytelling hooks, and temple scene details for any mythology niche.',
     'blender-story-shorts':
-      'Generates script, 3D characters, animations & final 9:16 MP4 automatically.',
+      'Easily tweak 3D story themes, animated hooks, and character scene details for any 3D storytelling niche.',
     'faceless-shorts':
-      'Generates script, scene visuals, voiceover & final 9:16 MP4 automatically.',
+      'Easily tweak faceless story themes, suspense or explainer hooks, and scene details for any faceless Shorts niche.',
+  };
+
+  const topicPromptBySlug: Record<string, string> = {
+    'mythology-reel-creation': 'Provide your mythology topic or paste your ready-made script.',
+    'blender-story-shorts': 'Provide your 3D animated story idea or paste your ready-made script.',
+    'faceless-shorts': 'Provide your faceless video topic or paste your ready-made script.',
   };
 
   const keyFeatures = [
     {
-      title: '100% Free Workflow:',
-      description: 'Built for Antigravity — no paid Claude plan needed.',
+      title: 'Plug & Play Setup:',
+      description: 'Extract, open in Antigravity, and type start—zero technical setup required.',
     },
     {
-      title: 'Ready-to-Run Pipeline:',
+      title: '100% Customizable:',
       description:
-        pipelineTextBySlug[product.slug] ??
-        'Generates script, scenes, captions & final 9:16 MP4 automatically.',
+        customizeTextBySlug[product.slug] ??
+        'Easily tweak story themes, creative hooks, and scene details for your niche.',
     },
     {
-      title: 'Easy Customization:',
-      description: 'Swap characters, voiceover & story hooks in minutes.',
+      title: 'No Paid API Keys Required:',
+      description: 'Runs natively in Antigravity on Gemini High mode with no extra API costs.',
+    },
+    {
+      title: 'No Paid AI Video Tools Needed:',
+      description:
+        'Delivers ready-to-use scene breakdowns and animation prompts without costly video generation credits.',
+    },
+    {
+      title: 'Step-by-Step PDF Guide Included:',
+      description: 'Clear screenshot instructions included for instant setup.',
+    },
+  ];
+
+  const howItWorksSteps = [
+    {
+      title: 'Install the Skill:',
+      description: `Add the ${product.cardTitle} to Google Antigravity, Claude AI, Muse AI, or any other AI agent.`,
+    },
+    {
+      title: 'Enter Your Topic or Script:',
+      description:
+        topicPromptBySlug[product.slug] ?? 'Provide your topic or paste your ready-made script.',
+    },
+    {
+      title: 'Generate Your Video:',
+      descriptionPrefix: 'Wait just ',
+      highlight: '5–10 minutes',
+      descriptionSuffix: ', and your AI-generated video will be ready!',
     },
   ];
 
@@ -294,64 +326,32 @@ export function ProductDetail({ product }: ProductDetailProps) {
           )}
         </section>
 
-        {/* 4. Workflow & Compatibility Table Card (matching System Requirements layout) */}
+        {/* 4. How It Works Card */}
         <section className="mb-4 rounded-2xl border border-blue-500/25 bg-slate-900/70 p-5 backdrop-blur-md sm:p-6">
-          <h2 className="mb-4 font-display text-lg font-bold text-[#f8fafc]">
-            Workflow &amp; Compatibility
-          </h2>
+          <h2 className="mb-4 font-display text-lg font-bold text-[#f8fafc]">How It Works</h2>
 
-          <dl className="space-y-3 text-sm">
-            <div className="grid grid-cols-[100px_1fr] gap-3 sm:grid-cols-[130px_1fr]">
-              <dt className="text-[#94a3b8]">AI Agents</dt>
-              <dd className="text-[#e2e8f0]">
-                <span className="font-bold text-emerald-400">
-                  {product.compatibility.join(', ')}
+          <ol className="space-y-3 text-sm leading-relaxed text-[#94a3b8]">
+            {howItWorksSteps.map((step, index) => (
+              <li key={step.title} className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-sky-400/35 bg-sky-500/15 text-xs font-bold text-[#38bdf8]">
+                  {index + 1}
                 </span>
-              </dd>
-            </div>
-
-            <div className="grid grid-cols-[100px_1fr] gap-3 sm:grid-cols-[130px_1fr]">
-              <dt className="text-[#94a3b8]">What You Get</dt>
-              <dd className="text-[#e2e8f0]">{product.whatYouGet.join(' · ')}</dd>
-            </div>
-
-            <div className="grid grid-cols-[100px_1fr] gap-3 sm:grid-cols-[130px_1fr]">
-              <dt className="text-[#94a3b8]">How It Works</dt>
-              <dd className="space-y-1 text-[#e2e8f0]">
-                {product.howItWorks.map((step, index) => (
-                  <p key={step}>
-                    <span className="font-semibold text-[#38bdf8]">{index + 1}.</span> {step}
-                  </p>
-                ))}
-              </dd>
-            </div>
-
-            {(product.videoFormats || product.videoStyles) && (
-              <div className="grid grid-cols-[100px_1fr] gap-3 sm:grid-cols-[130px_1fr]">
-                <dt className="text-[#94a3b8]">
-                  {product.videoFormats ? 'Formats' : 'Video Styles'}
-                </dt>
-                <dd className="text-[#e2e8f0]">
-                  {(product.videoFormats ?? product.videoStyles ?? []).join(' · ')}
-                </dd>
-              </div>
-            )}
-
-            <div className="grid grid-cols-[100px_1fr] gap-3 sm:grid-cols-[130px_1fr]">
-              <dt className="text-[#94a3b8]">Daily Target</dt>
-              <dd className="text-[#e2e8f0]">{product.dailyTarget}</dd>
-            </div>
-
-            <div className="grid grid-cols-[100px_1fr] gap-3 sm:grid-cols-[130px_1fr]">
-              <dt className="text-[#94a3b8]">Payment</dt>
-              <dd className="text-[#e2e8f0]">
-                Manual UPI QR via Instagram DM ({BRAND.instagramUsername})
-              </dd>
-            </div>
-          </dl>
+                <span>
+                  <strong className="font-semibold text-[#f8fafc]">{step.title}</strong>{' '}
+                  {step.description ?? (
+                    <>
+                      {step.descriptionPrefix}
+                      <strong className="font-semibold text-[#f8fafc]">{step.highlight}</strong>
+                      {step.descriptionSuffix}
+                    </>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        {/* 5. Key Features Card (matching clean 3-bullet emerald checkmark layout) */}
+        {/* 5. Key Features Card */}
         <section className="mb-4 rounded-2xl border border-blue-500/25 bg-slate-900/70 p-5 backdrop-blur-md sm:p-6">
           <h2 className="mb-3.5 text-xs font-bold uppercase tracking-[0.06em] text-[#38bdf8]">
             KEY FEATURES
