@@ -38,6 +38,11 @@
   background-size: 48px 48px;
 }
 
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
 .glass-panel {
   background: rgba(16, 24, 39, 0.72);
   backdrop-filter: blur(16px);
